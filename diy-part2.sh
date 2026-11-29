@@ -74,6 +74,10 @@ clean_packages package/custom
 # 更新 golang 以匹配最新编译依赖
 rm -rf feeds/packages/lang/golang
 mv package/custom/golang feeds/packages/lang/
+rm -rf feeds/packages/net/sing-box
+rm -rf feeds/packages/net/xray-core
+rm -rf package/custom/sing-box
+rm -rf package/custom/xray-core
 
 # 3. 启用纯净版 PassWall + Shadowsocks + 白名单分流核心
 config_package_add dnsmasq-full
