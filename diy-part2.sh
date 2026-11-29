@@ -79,23 +79,23 @@ rm -rf feeds/packages/net/xray-core
 rm -rf package/custom/sing-box
 rm -rf package/custom/xray-core
 
-# 3. 启用纯净版 PassWall + Shadowsocks + 白名单分流核心
+# 3. 启用纯净版 PassWall + 纯 Shadowsocks-Rust + 白名单分流核心
 config_package_add dnsmasq-full
 config_package_del dnsmasq
 config_package_add curl
 config_package_add ca-bundle
 config_package_add chinadns-ng
 config_package_add shadowsocks-rust-sslocal
-config_package_add shadowsocks-libev-ss-local
-config_package_add shadowsocks-libev-ss-redir
 config_package_add simple-obfs
 config_package_add luci-app-passwall
 config_package_add luci-i18n-passwall-zh-cn
 config_package_add luci-app-passwall_INCLUDE_Shadowsocks_Rust_Client
-config_package_add luci-app-passwall_INCLUDE_Shadowsocks_Libev_Client
 config_package_add luci-app-passwall_INCLUDE_Simple_Obfs
 
-# 4. 精简掉 PassWall 中用不到的其他重型代理内核（保持固件极致纯净小巧）
+# 4. 彻底精简掉 libev 及其他重型代理内核
+config_package_del shadowsocks-libev-ss-local
+config_package_del shadowsocks-libev-ss-redir
+config_package_del luci-app-passwall_INCLUDE_Shadowsocks_Libev_Client
 config_package_del luci-app-passwall_INCLUDE_Xray
 config_package_del luci-app-passwall_INCLUDE_SingBox
 config_package_del luci-app-passwall_INCLUDE_Hysteria
